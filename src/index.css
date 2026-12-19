@@ -17,7 +17,7 @@
 
 @font-face {
   font-family: "Funnel Sans";
-  src: url("./assets/fonts/funnel-sans-variable.ttf") format("truetype");
+  src: url("./assets/fonts/funnel-sans-variable.woff2") format("woff2");
   font-weight: 300 800;
   font-style: normal;
   font-display: swap;
@@ -25,7 +25,7 @@
 
 @font-face {
   font-family: "Funnel Display";
-  src: url("./assets/fonts/funnel-display-variable.ttf") format("truetype");
+  src: url("./assets/fonts/funnel-display-variable.woff2") format("woff2");
   font-weight: 300 800;
   font-style: normal;
   font-display: swap;
