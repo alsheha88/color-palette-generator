@@ -1,0 +1,413 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   paintbox design tokens
+   Source: color-palette-generator.fig → 🎨 Design System
+   (variable collections: Primitives, Theme [Light/Dark], Spacing and radius,
+   Motion; text, effect and grid styles).
+
+   Layers
+   1. Primitives: raw values. Avoid using them in components.
+   2. Semantics: what components use. Names match the Figma code syntax
+      (var(--color-background), var(--color-text) …) and swap for dark mode.
+   3. Utilities: text presets, focus rings, layout grid, motion.
+   ========================================================================== */
+
+/* ---------- Fonts ---------- */
+
+@font-face {
+  font-family: "Funnel Sans";
+  src: url("./assets/fonts/funnel-sans-variable.ttf") format("truetype");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Funnel Display";
+  src: url("./assets/fonts/funnel-display-variable.ttf") format("truetype");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Custom variants ---------- */
+
+/* Phone held sideways (Figma "Mobile Landscape", 667×375): the colours column
+   plus a 176px rail. */
+@custom-variant phone-landscape (@media (orientation: landscape) and (max-height: 30rem));
+
+/* ---------- Theme ---------- */
+
+@theme static {
+  /* Drop Tailwind's default palette, shadows and radii so only design tokens exist. */
+  --color-*: initial;
+  --shadow-*: initial;
+  --radius-*: initial;
+
+  /* ----- Fonts ----- */
+  --font-sans: "Funnel Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Funnel Display", ui-sans-serif, system-ui, sans-serif;
+
+  /* ----- Primitives: neutral ----- */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f7f8f6;
+  --color-neutral-75: #eef0ee;
+  --color-neutral-100: #ecefec;
+  --color-neutral-200: #dde1dd;
+  --color-neutral-400: #959ca4;
+  --color-neutral-500: #7a828b;
+  --color-neutral-550: #737b85;
+  --color-neutral-600: #545b63;
+  --color-neutral-750: #33373e;
+  --color-neutral-800: #2a2e34;
+  --color-neutral-850: #212429;
+  --color-neutral-900: #1b1f24;
+  --color-neutral-950: #17191c;
+
+  /* ----- Primitives: accents ----- */
+  --color-violet-300: #b892f0;
+  --color-violet-600: #6a2bc9;
+  --color-green-400: #58b374;
+  --color-green-700: #1e7a3e;
+
+  /* ----- Primitives: transparent ----- */
+  --color-neutral-alpha-10: rgb(27 31 36 / 0.102);
+  --color-neutral-alpha-13: rgb(27 31 36 / 0.129);
+  --color-neutral-alpha-14: rgb(27 31 36 / 0.14);
+  --color-neutral-alpha-15: rgb(27 31 36 / 0.15);
+  --color-neutral-light-alpha-18: rgb(238 240 238 / 0.18);
+  --color-white-alpha-15: rgb(255 255 255 / 0.15);
+  --color-black-alpha-45: rgb(0 0 0 / 0.451);
+  --color-black-alpha-50: rgb(0 0 0 / 0.502);
+
+  /* ----- Semantic colours (Light values; Dark set further down) ----- */
+  --color-background: var(--color-neutral-50); /* The desk behind everything */
+  --color-surface: var(--color-neutral-0); /* Menus, popovers, anything floating */
+  --color-surface-alt: var(--color-neutral-100); /* Hover fills, selected palette type */
+  --color-text: var(--color-neutral-900); /* All UI text and icons, Generate fill */
+  --color-text-muted: var(--color-neutral-600); /* Descriptions, previews, small labels. Never hex codes or button labels */
+  --color-divider: var(--color-neutral-200); /* Edge of menus and the popover */
+  --color-border: var(--color-neutral-500); /* Rings in the palette type diagrams */
+  --color-focus: var(--color-violet-600); /* Focus ring on the page */
+  --color-pending: var(--color-green-700); /* "Picked palette type not used yet" hint only */
+  --color-on-swatch-light: var(--color-neutral-0); /* Ink on darker colours */
+  --color-on-swatch-dark: var(--color-neutral-900); /* Ink on lighter colours (#1B1F24) */
+  --color-on-swatch-light-hover: var(--color-white-alpha-15); /* Lock/copy hover fill on darker colours */
+  --color-on-swatch-dark-hover: var(--color-neutral-alpha-15); /* Lock/copy hover fill on lighter colours */
+  --color-swatch-edge: var(--color-neutral-alpha-14); /* 2px inner edge of every well, logo dot rings */
+  --color-shadow-md: var(--color-neutral-alpha-10);
+  --color-shadow-lg: var(--color-neutral-alpha-13);
+
+  /* ----- Shadows ----- */
+  --shadow-md: 0 3px 8px 0 var(--color-shadow-md); /* Tooltips and the toast */
+  --shadow-lg: 0 10px 24px -2px var(--color-shadow-lg); /* Copy palette menu, Palette type popover */
+
+  /* ----- Corner radius ----- (rounded-full is built in: buttons, tabs, Lock) */
+  --radius-8: 0.5rem; /* Shortcut chip on Generate, role labels */
+  --radius-12: 0.75rem; /* Swatches, menu options, sample page frame */
+  --radius-16: 1rem; /* Palette type cells (wide), phone palette type menu */
+  --radius-20: 1.25rem; /* Copy palette menu, toast, sample page */
+  /* Focus-ring radii = the element's radius + the ring's reach */
+  --radius-13: 0.8125rem; /* 8 + 5 */
+  --radius-17: 1.0625rem; /* 12 + 5 */
+  --radius-19: 1.1875rem; /* 12 + 7, outer ring on compact Lock */
+  --radius-21: 1.3125rem; /* 16 + 5 */
+
+  /* ----- Spacing -----
+     Tailwind's default 4px multiplier matches the Figma scale exactly:
+       spacing/050 = 1 (4px)    spacing/300 = 6  (24px)
+       spacing/100 = 2 (8px)    spacing/400 = 8  (32px)
+       spacing/150 = 3 (12px)   spacing/500 = 10 (40px)
+       spacing/200 = 4 (16px)   spacing/600 = 12 (48px)
+       spacing/250 = 5 (20px)   spacing/800 = 16 (64px)
+                                spacing/1000 = 20 (80px)
+     e.g. Figma "spacing/200" → p-4 / gap-4. */
+  --spacing: 0.25rem;
+
+  /* Layout grid (values swap per breakpoint, see :root below) */
+  --spacing-margin: 0.75rem; /* page side margin → px-margin */
+  --spacing-gutter: 0.5rem; /* column gutter → gap-gutter */
+  --container-content: 94rem; /* 1504px max content width, centred */
+  --container-rail: 11rem; /* 176px side rail in phone landscape → w-rail */
+
+  /* ----- Motion ----- */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-transition-duration: var(--motion-base);
+  --default-transition-timing-function: var(--ease-standard);
+}
+
+/* ---------- Runtime tokens and dark theme ---------- */
+
+@layer base {
+  :root {
+    /* Motion durations (Figma: Motion collection) */
+    --motion-fast: 120ms; /* delay before a tooltip shows */
+    --motion-base: 220ms; /* hover, press, selection, toast, tooltips */
+    --motion-slow: 380ms; /* new colours arriving, pour, sample page cross-fade */
+
+    /* Current palette, set from JS. Defaults = data.json firstPalette.
+       logo.svg reads --swatch-1…5; the landscape illustrations read
+       --lightest, --light, --mid, --dark, --darkest. */
+    --swatch-1: #eee8df;
+    --swatch-2: #d8a38c;
+    --swatch-3: #b6363f;
+    --swatch-4: #87294d;
+    --swatch-5: #551b45;
+
+    color-scheme: light dark;
+  }
+
+  /* Theme: Dark */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background: var(--color-neutral-950);
+      --color-surface: var(--color-neutral-850);
+      --color-surface-alt: var(--color-neutral-800);
+      --color-text: var(--color-neutral-75);
+      --color-text-muted: var(--color-neutral-400);
+      --color-divider: var(--color-neutral-750);
+      --color-border: var(--color-neutral-550);
+      --color-focus: var(--color-violet-300);
+      --color-pending: var(--color-green-400);
+      --color-swatch-edge: var(--color-neutral-light-alpha-18);
+      --color-shadow-md: var(--color-black-alpha-45);
+      --color-shadow-lg: var(--color-black-alpha-50);
+      /* on-swatch-* stay the same in both themes */
+    }
+  }
+
+  /* Layout grid: grid-mobile (375) → grid-tablet (768) → grid-desktop (1440) */
+  :root {
+    --spacing-margin: 0.75rem; /* 12px */
+    --spacing-gutter: 0.5rem; /* 8px */
+  }
+  @media (orientation: landscape) and (max-height: 30rem) {
+    :root {
+      --spacing-gutter: 1rem; /* grid-landscape: 12px margin, 16px gutter */
+    }
+  }
+  @media (width >= 48rem) {
+    :root {
+      --spacing-margin: 2rem; /* 32px */
+      --spacing-gutter: 0.75rem; /* 12px */
+    }
+  }
+  @media (width >= 64rem) {
+    :root {
+      --spacing-margin: 3rem; /* 48px */
+    }
+  }
+
+  /* With reduced motion on, nothing moves: every duration and delay is 0. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --motion-fast: 0ms;
+      --motion-base: 0ms;
+      --motion-slow: 0ms;
+    }
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ---------- Text presets ----------
+   Presets 1–3 are fluid between Figma's mobile (375) and desktop (1440)
+   values, so their (tablet)/(mobile) variants are one class. */
+
+@utility text-preset-1 {
+  /* Sample page headline: 28px @375 → 42px @1440, max 44px */
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.442rem + 1.315vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+@utility text-preset-2 {
+  /* Sample page section headings, footer line: 24px → 32px */
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.324rem + 0.751vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+@utility text-preset-3 {
+  /* The wordmark: 24px → 28px, lowercase */
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.412rem + 0.376vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: lowercase;
+}
+
+@utility text-preset-4 {
+  /* Hex codes on the swatches */
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.75rem; /* 28px */
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+@utility text-preset-5 {
+  /* Hex codes in the preview strip, and on swatches narrower than 224px */
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.375rem; /* 22px */
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+@utility text-preset-6 {
+  /* Intro copy on the sample page */
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.1875rem; /* 19px */
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+@utility text-preset-6-bold {
+  /* The Lock label and sample page buttons */
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+@utility text-preset-6-tight {
+  /* The sample page logo */
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+@utility text-preset-7 {
+  /* Body copy on the sample page */
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem; /* 16px */
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+@utility text-preset-7-bold {
+  /* Generate, palette type names, Copy palette menu options */
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+@utility text-preset-8 {
+  /* Palette type description, Copy palette previews */
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+@utility text-preset-8-bold {
+  /* Tabs, Copy palette, the waiting hint */
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+@utility text-preset-9 {
+  /* Tooltips, palette type names on wide screens, shortcut chip */
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+@utility text-preset-9-hex {
+  /* Hex codes beside the role labels on tablet, no tracking */
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+/* ---------- Focus rings ----------
+   Use with focus-visible:, e.g. `focus-visible:focus-ring`. */
+
+@utility focus-ring {
+  /* 3px ring, 2px gap (5px reach). Pair with a radius 5 larger, e.g. rounded-17 on a rounded-12 box. */
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@utility focus-ring-swatch {
+  /* Controls on a colour: light 3px ring inside a dark 7px halo, visible on any swatch */
+  outline: 3px solid var(--color-on-swatch-light);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--color-on-swatch-dark);
+}
+
+/* ---------- Layout grid ----------
+   grid-desktop: 5 cols · 48 margin · 12 gutter · content max 1504, centred
+   grid-tablet:  5 cols · 32 margin · 12 gutter
+   grid-mobile:  5 cols · 12 margin ·  8 gutter
+   grid-landscape: colours column + 176 rail · 12 margin · 16 gutter */
+
+@utility container-page {
+  /* Page frame: side margins plus the centred max content width */
+  width: 100%;
+  max-width: calc(var(--container-content) + 2 * var(--spacing-margin));
+  margin-inline: auto;
+  padding-inline: var(--spacing-margin);
+}
+
+@utility grid-palette {
+  /* Five equal columns, one per colour */
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--spacing-gutter);
+}
+
+@utility grid-landscape {
+  /* Phone landscape: colours column + fixed rail */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--container-rail);
+  gap: var(--spacing-gutter);
+}
+
+/* ---------- Motion ----------
+   `transition` already defaults to base + standard. These pick the others. */
+
+@utility duration-fast {
+  transition-duration: var(--motion-fast);
+}
+@utility duration-base {
+  transition-duration: var(--motion-base);
+}
+@utility duration-slow {
+  transition-duration: var(--motion-slow);
+}
+@utility delay-fast {
+  transition-delay: var(--motion-fast);
+}
