@@ -1,0 +1,21 @@
+import { cn } from "../../lib/cn";
+import UndoIcon from "../icons/UndoIcon";
+import RedoIcon from "../icons/RedoIcon";
+import type { HistoryButtonProps } from "./types";
+
+const HistoryButton = ({ className, type, hasHistory }: HistoryButtonProps) => {
+	return (
+		<button
+			aria-label={`${type}`}
+			type="button"
+			disabled={!hasHistory}
+			className={cn(
+				"flex items-center justify-center w-10 h-10 rounded-full focus-visible:focus-ring enabled:hover:bg-surface-alt disabled:opacity-40 enabled:cursor-pointer",
+				className,
+			)}>
+			{type === "undo" ? <UndoIcon /> : <RedoIcon />}
+		</button>
+	);
+};
+
+export default HistoryButton;
