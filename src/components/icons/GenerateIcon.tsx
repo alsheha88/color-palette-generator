@@ -1,0 +1,23 @@
+import { cn } from "../../lib/cn";
+import type { IconProps } from "./types";
+
+const GenerateIcon = ({ className }: IconProps) => {
+	return (
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			className={cn("size-5", className)}
+			fill="none"
+			viewBox="0 0 20 20">
+			<g
+				stroke="currentColor"
+				strokeLinecap="round"
+				strokeLinejoin="round"
+				strokeWidth="1.667">
+				<path d="M16.667 10A6.667 6.667 0 0 1 5 14.417M3.333 10A6.667 6.667 0 0 1 15 5.583" />
+				<path d="M15 2.5v3.333h-3.333M5 17.5v-3.333h3.333" />
+			</g>
+		</svg>
+	);
+};
+
+export default GenerateIcon;

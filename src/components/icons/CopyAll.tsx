@@ -1,0 +1,23 @@
+import { cn } from "../../lib/cn";
+import type { IconProps } from "./types";
+
+const CopyAll = ({ className }: IconProps) => {
+	return (
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			className={cn("size-5", className)}
+			fill="none"
+			viewBox="0 0 20 20">
+			<g
+				stroke="currentColor"
+				strokeLinecap="round"
+				strokeLinejoin="round"
+				strokeWidth="1.667">
+				<path d="M15 6.667H8.334c-.92 0-1.667.746-1.667 1.666V15c0 .92.746 1.667 1.667 1.667H15c.92 0 1.667-.747 1.667-1.667V8.333c0-.92-.746-1.666-1.667-1.666M10 7.5v8.333M13.333 7.5v8.333" />
+				<path d="M13.333 6.667v-2.5a.833.833 0 0 0-.833-.834H4.166a.833.833 0 0 0-.833.834V12.5a.833.833 0 0 0 .833.833h2.5" />
+			</g>
+		</svg>
+	);
+};
+
+export default CopyAll;

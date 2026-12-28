@@ -1,0 +1,22 @@
+import { cn } from "../../lib/cn";
+import type { IconProps } from "./types";
+
+const PreviewIcon = ({ className }: IconProps) => {
+	return (
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			className={cn("size-5", className)}
+			fill="none"
+			viewBox="0 0 20 20">
+			<path
+				stroke="currentColor"
+				strokeLinecap="round"
+				strokeLinejoin="round"
+				strokeWidth="1.667"
+				d="M15.833 3.333H4.167C3.247 3.333 2.5 4.08 2.5 5v10c0 .92.746 1.667 1.667 1.667h11.666c.92 0 1.667-.747 1.667-1.667V5c0-.92-.746-1.667-1.667-1.667M2.5 7.5h15M5.833 10.833h5m-5 2.5h2.5"
+			/>
+		</svg>
+	);
+};
+
+export default PreviewIcon;

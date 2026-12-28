@@ -1,0 +1,50 @@
+import { cn } from "../../lib/cn";
+import type { IconProps } from "./types";
+
+const RandomIcon = ({ className }: IconProps) => {
+	return (
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			className={cn("lg:size-8 size-6", className)}
+			fill="none"
+			viewBox="0 0 32 32">
+			<path
+				stroke="#7a828b"
+				strokeWidth="2"
+				d="M16 28c6.627 0 12-5.373 12-12S22.627 4 16 4 4 9.373 4 16s5.373 12 12 12Z"
+			/>
+			<path
+				fill="#776fdb"
+				stroke="#1b1f24"
+				strokeOpacity=".14"
+				d="M20.134 7.333a2.667 2.667 0 1 0 0-5.333 2.667 2.667 0 0 0 0 5.333Z"
+			/>
+			<path
+				fill="#c84f7e"
+				stroke="#1b1f24"
+				strokeOpacity=".14"
+				d="M28 19.733a2.667 2.667 0 1 0 0-5.333 2.667 2.667 0 0 0 0 5.333Z"
+			/>
+			<path
+				fill="#55941c"
+				stroke="#1b1f24"
+				strokeOpacity=".14"
+				d="M6.8 26.4a2.667 2.667 0 1 0 0-5.333 2.667 2.667 0 0 0 0 5.333Z"
+			/>
+			<path
+				fill="#018eb1"
+				stroke="#1b1f24"
+				strokeOpacity=".14"
+				d="M12 14a2.667 2.667 0 1 0 0-5.333A2.667 2.667 0 0 0 12 14Z"
+			/>
+			<path
+				fill="#c95c07"
+				stroke="#1b1f24"
+				strokeOpacity=".14"
+				d="M19.334 23.333a2.667 2.667 0 1 0 0-5.333 2.667 2.667 0 0 0 0 5.333Z"
+			/>
+		</svg>
+	);
+};
+
+export default RandomIcon;
