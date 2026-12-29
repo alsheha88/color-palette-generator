@@ -1,10 +1,11 @@
 import TabButton from "./TabButton";
 import PaletteIcon from "../icons/PaletteIcon";
 import PreviewIcon from "../icons/PreviewIcon";
+import type { View } from "@/types";
 
 type TabsProps = {
-	selected: "preview" | "palette";
-	setSelected: (selected: "preview" | "palette") => void;
+	selected: View;
+	setSelected: (selected: View) => void;
 };
 const Tabs = ({ selected, setSelected }: TabsProps) => {
 	return (
@@ -27,13 +28,13 @@ const Tabs = ({ selected, setSelected }: TabsProps) => {
 			}}>
 			<TabButton
 				isSelected={selected === "palette"}
-				setSelected={() => setSelected("palette")}>
+				onClick={() => setSelected("palette")}>
 				<PaletteIcon />
 				Palette
 			</TabButton>
 			<TabButton
 				isSelected={selected === "preview"}
-				setSelected={() => setSelected("preview")}>
+				onClick={() => setSelected("preview")}>
 				<PreviewIcon />
 				Preview
 			</TabButton>

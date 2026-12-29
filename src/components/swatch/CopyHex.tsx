@@ -2,13 +2,14 @@ import { cn } from "@/lib/utils/cn";
 import CheckIcon from "../icons/CheckIcon";
 import CopyIcon from "../icons/CopyIcon";
 import { inkVariants } from "./variants";
+import type { Ink } from "@/types";
 
 export type CopyHexProps = {
 	size?: "large" | "small";
-	ink: "light" | "dark";
-	label?: string;
+	ink: Ink;
+	label: string;
 	state: "copied" | "copy";
-	className: string;
+	className?: string;
 	showIcon: boolean;
 };
 
@@ -40,7 +41,8 @@ const CopyHex = ({
 				sizeVariant[size].wrapper,
 				inkVariants[ink],
 				className,
-			)}>
+			)}
+			aria-label={`Copy ${label}`}>
 			<span className={cn("group-hover:underline", sizeVariant[size].hex)}>
 				{label}
 			</span>

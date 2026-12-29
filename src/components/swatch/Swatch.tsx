@@ -1,17 +1,16 @@
 import { cn } from "@/lib/utils/cn";
 import CopyHex from "./CopyHex";
 import LockButton from "./LockButton";
+import type { View } from "@/types";
+import { getInk } from "@/lib/color/colorsHelpers";
 
 export type SwatchProps = {
 	color: string;
 	state: "locked" | "unlocked";
-	ink: "dark" | "light";
-	label?: string;
-	size?: string;
-	view: "palette" | "preview";
+	view: View;
 };
 
-const viewVairant = {
+const viewVariant = {
 	palette: {
 		container:
 			"lg:flex-col lg:justify-end lg:items-start lg:py-4 lg:pr-4 lg:pl-2 py-3 pr-3 pl-1 items-center justify-between flex-row-reverse phone-landscape:py-2 phone-landscape:pl-2 phone-landscape:pr-3",
@@ -55,20 +54,16 @@ const viewVairant = {
 	},
 } as const;
 
-const Swatch = ({
-	color,
-	state = "unlocked",
-	ink = "dark",
-	view,
-}: SwatchProps) => {
+const Swatch = ({ color, state, view }: SwatchProps) => {
+	const ink = getInk(color);
 	return (
 		<div
 			className={cn(
 				"flex gap-2 rounded-12 border-2 border-swatch-edge",
-				viewVairant[view].container,
+				viewVariant[view].container,
 			)}
 			style={{ backgroundColor: color }}>
-			{viewVairant[view].lock.map((item, index) => (
+			{viewVariant[view].lock.map((item, index) => (
 				<LockButton
 					key={index}
 					ink={ink}
@@ -82,9 +77,9 @@ const Swatch = ({
 				ink={ink}
 				state={"copied"}
 				label={color}
-				className={viewVairant[view].hex}
+				className={viewVariant[view].hex}
 				showIcon={view === "palette"}
-				size={viewVairant[view].hexSize}
+				size={viewVariant[view].hexSize}
 			/>
 		</div>
 	);

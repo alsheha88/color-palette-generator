@@ -5,10 +5,9 @@ import ChevronUp from "../icons/ChevronUp";
 export type PaletteTypeButtonProps = {
 	isWaiting: boolean;
 	currentType: PaletteOption;
-	setPaletteType: () => void;
 	className?: string;
 	isMenuOpen: boolean;
-	setIsMenuOpen: () => void;
+	onClick: () => void;
 };
 
 const PaletteTypeButton = ({
@@ -16,14 +15,14 @@ const PaletteTypeButton = ({
 	currentType,
 	className,
 	isMenuOpen,
-	setIsMenuOpen,
+	onClick,
 }: PaletteTypeButtonProps) => {
 	const Icon = currentType.icon;
 	return (
 		<button
 			type="button"
 			aria-expanded={isMenuOpen}
-			onClick={setIsMenuOpen}
+			onClick={onClick}
 			className={cn(
 				"flex items-center gap-2 min-h-12 py-0.5 pl-3.5 pr-2.5 phone-landscape:pl-2.5 phone-landscape:pr-1.5 phone-landscape:gap-1 focus-visible:focus-ring hover:bg-divider bg-surface-alt rounded-full aria-expanded:border-text-muted border-2 border-transparent cursor-pointer",
 				className,

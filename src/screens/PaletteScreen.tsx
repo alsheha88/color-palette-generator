@@ -2,11 +2,10 @@ import Logo from "../components/icons/Logo";
 import Tabs from "../components/header/Tabs";
 import data from "../data/data.json";
 import { cn } from "../lib/utils/cn";
-import { getInk } from "../lib/color/colorsHelpers";
 import { paletteTypes } from "../data/PaletteType";
 import PaletteTypeOption from "../components/palette-type/PaletteTypeOption";
 import { useState } from "react";
-import type { Color, PaletteType } from "../types";
+import type { Color, PaletteType, View } from "../types";
 import HistoryButton from "../components/header/HistoryButton";
 import CopyPaletteButton from "../components/header/CopyPaletteButton";
 import Swatch from "../components/swatch/Swatch";
@@ -17,9 +16,9 @@ const viewVariant = {
 	palette: "lg:grid-palette grid-cols-1 flex-1",
 	preview: "grid-palette",
 };
-type DefaultPaletteScreenProps = {
-	view: "palette" | "preview";
-	setView: (view: "palette" | "preview") => void;
+type PaletteScreenProps = {
+	view: View;
+	setView: (view: View) => void;
 	paletteType: PaletteType;
 	setPaletteType: (paletteType: PaletteType) => void;
 };
@@ -28,7 +27,7 @@ const PaletteScreen = ({
 	setView,
 	paletteType,
 	setPaletteType,
-}: DefaultPaletteScreenProps) => {
+}: PaletteScreenProps) => {
 	const { firstPalette } = data;
 	const colors: Color[] = firstPalette.colors.map((color) => {
 		return {
@@ -49,20 +48,14 @@ const PaletteScreen = ({
 				</div>
 				<Tabs selected={view} setSelected={setView} />
 				<div className="flex items-center gap-1">
-					<HistoryButton type="redo" hasHistory={false} />
 					<HistoryButton type="undo" hasHistory={true} />
+					<HistoryButton type="redo" hasHistory={false} />
 					<CopyPaletteButton isMenuOpen={false} />
 				</div>
 			</header>
 			<main className={cn("grid gap-gutter", viewVariant[view])}>
 				{palette.map((color, i) => (
-					<Swatch
-						key={i}
-						color={color.hex}
-						state={"unlocked"}
-						ink={getInk(color.hex)}
-						view={view}
-					/>
+					<Swatch key={i} color={color.hex} state={"unlocked"} view={view} />
 				))}
 			</main>
 			<div className="flex items-center gap-3">
@@ -76,8 +69,8 @@ const PaletteScreen = ({
 							<PaletteTypeOption
 								key={item.id}
 								label={item.name}
-								isPressed={paletteType === item.id}
-								setPaletteType={() => setPaletteType(item.id)}>
+								isChecked={paletteType === item.id}
+								onClick={() => setPaletteType(item.id)}>
 								<Icon />
 							</PaletteTypeOption>
 						);

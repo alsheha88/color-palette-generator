@@ -1,10 +1,12 @@
 import { cn } from "@/lib/utils/cn";
 import LockCloseIcon from "../icons/LockCloseIcon";
 import LockOpenIcon from "../icons/LockOpenIcon";
+import { inkVariants } from "./variants";
+import type { Ink } from "@/types";
 
 export type LockButtonProps = {
 	showLabel?: boolean;
-	ink: "light" | "dark";
+	ink: Ink;
 	size: "pill" | "compact" | "compactSmall";
 	state?: "locked" | "unlocked";
 	className?: string;
@@ -30,13 +32,6 @@ const sizeVariant = {
 		icon: "size-4",
 		label: "",
 	},
-} as const;
-
-const inkVariants = {
-	light:
-		"[--ink:var(--color-on-swatch-light)] [--opposite:var(--color-on-swatch-dark)] [--hover:var(--color-on-swatch-light-hover)]",
-
-	dark: "[--ink:var(--color-on-swatch-dark)] [--opposite:var(--color-on-swatch-light)] [--hover:var(--color-on-swatch-dark-hover)]",
 } as const;
 
 const LockButton = ({
