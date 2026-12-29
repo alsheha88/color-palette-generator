@@ -1,11 +1,18 @@
-import { cn } from "../../lib/cn";
-import type { PaletteTypeOptionProps } from "./types";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils/cn";
+
+export type PaletteTypeOptionProps = {
+	isPressed: boolean;
+	label: string;
+	children: ReactNode;
+	setPaletteType: () => void;
+};
 
 const PaletteTypeOption = ({
 	label,
 	children,
 	isPressed,
-	setPaletteType
+	setPaletteType,
 }: PaletteTypeOptionProps) => {
 	return (
 		<button

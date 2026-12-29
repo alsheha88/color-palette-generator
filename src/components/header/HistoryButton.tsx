@@ -1,8 +1,11 @@
-import { cn } from "../../lib/cn";
+import { cn } from "@/lib/utils/cn";
 import UndoIcon from "../icons/UndoIcon";
 import RedoIcon from "../icons/RedoIcon";
-import type { HistoryButtonProps } from "./types";
-
+export type HistoryButtonProps = {
+	className?: string;
+	type: "redo" | "undo";
+	hasHistory: boolean;
+};
 const HistoryButton = ({ className, type, hasHistory }: HistoryButtonProps) => {
 	return (
 		<button

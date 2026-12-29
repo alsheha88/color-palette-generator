@@ -1,7 +1,14 @@
-import { cn } from "../../lib/cn";
+import { cn } from "@/lib/utils/cn";
 import LockCloseIcon from "../icons/LockCloseIcon";
 import LockOpenIcon from "../icons/LockOpenIcon";
-import type { LockButtonProps } from "./types";
+
+export type LockButtonProps = {
+	showLabel?: boolean;
+	ink: "light" | "dark";
+	size: "pill" | "compact" | "compactSmall";
+	state?: "locked" | "unlocked";
+	className?: string;
+};
 
 const sizeVariant = {
 	pill: {
@@ -37,7 +44,7 @@ const LockButton = ({
 	size,
 	showLabel = false,
 	state = "unlocked",
-	className
+	className,
 }: LockButtonProps) => {
 	const CurrentIcon = state === "locked" ? LockCloseIcon : LockOpenIcon;
 	const NextIcon = CurrentIcon === LockCloseIcon ? LockOpenIcon : LockCloseIcon;
@@ -50,7 +57,7 @@ const LockButton = ({
 				sizeVariant[size].button,
 				inkVariants[ink],
 				size === "pill" && !showLabel && "px-0 size-10",
-				className
+				className,
 			)}>
 			<span
 				className={cn(

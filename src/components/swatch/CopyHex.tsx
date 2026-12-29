@@ -1,8 +1,16 @@
-import { cn } from "../../lib/cn";
+import { cn } from "@/lib/utils/cn";
 import CheckIcon from "../icons/CheckIcon";
 import CopyIcon from "../icons/CopyIcon";
-import { inkVariants } from "./constants/variants";
-import type { CopyHexProps } from "./types";
+import { inkVariants } from "./variants";
+
+export type CopyHexProps = {
+	size?: "large" | "small";
+	ink: "light" | "dark";
+	label?: string;
+	state: "copied" | "copy";
+	className: string;
+	showIcon: boolean;
+};
 
 const sizeVariant = {
 	large: {

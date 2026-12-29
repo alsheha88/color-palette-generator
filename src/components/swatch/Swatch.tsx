@@ -1,7 +1,15 @@
-import { cn } from "../../lib/cn";
+import { cn } from "@/lib/utils/cn";
 import CopyHex from "./CopyHex";
 import LockButton from "./LockButton";
-import type { SwatchProps } from "./types";
+
+export type SwatchProps = {
+	color: string;
+	state: "locked" | "unlocked";
+	ink: "dark" | "light";
+	label?: string;
+	size?: string;
+	view: "palette" | "preview";
+};
 
 const viewVairant = {
 	palette: {

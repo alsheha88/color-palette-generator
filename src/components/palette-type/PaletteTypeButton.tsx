@@ -1,6 +1,15 @@
-import { cn } from "../../lib/cn";
+import type { PaletteOption } from "@/data/PaletteType";
+import { cn } from "@/lib/utils/cn";
 import ChevronUp from "../icons/ChevronUp";
-import type { PaletteTypeButtonProps } from "./types";
+
+export type PaletteTypeButtonProps = {
+	isWaiting: boolean;
+	currentType: PaletteOption;
+	setPaletteType: () => void;
+	className?: string;
+	isMenuOpen: boolean;
+	setIsMenuOpen: () => void;
+};
 
 const PaletteTypeButton = ({
 	isWaiting,

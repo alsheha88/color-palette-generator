@@ -1,22 +1,17 @@
 import Logo from "../components/icons/Logo";
-import HistoryButton from "../components/primitives/HistoryButton";
-import Tabs from "../components/primitives/Tabs";
-import data from "../assets/data/data.json";
-import Swatch from "../components/primitives/Swatch";
-import { cn } from "../lib/cn";
-import GenerateButton from "../components/primitives/GenerateButton";
-import {
-	getInk,
-	getRandomPalette,
-	hexToHSL,
-	HSLtoHex,
-	type Color,
-} from "../lib/colorsHelpers";
-import CopyPaletteButton from "../components/primitives/CopyPaletteButton";
-import { paletteTypes } from "../components/primitives/constants/PaletteType";
-import PaletteTypeOption from "../components/primitives/PaletteTypeOption";
-import type { PaletteType } from "./types";
+import Tabs from "../components/header/Tabs";
+import data from "../data/data.json";
+import { cn } from "../lib/utils/cn";
+import { getInk } from "../lib/color/colorsHelpers";
+import { paletteTypes } from "../data/PaletteType";
+import PaletteTypeOption from "../components/palette-type/PaletteTypeOption";
 import { useState } from "react";
+import type { Color, PaletteType } from "../types";
+import HistoryButton from "../components/header/HistoryButton";
+import CopyPaletteButton from "../components/header/CopyPaletteButton";
+import Swatch from "../components/swatch/Swatch";
+import GenerateButton from "../components/generate/GenerateButton";
+import { getRandomPalette } from "@/lib/palette/generate";
 
 const viewVariant = {
 	palette: "lg:grid-palette grid-cols-1 flex-1",
@@ -28,7 +23,7 @@ type DefaultPaletteScreenProps = {
 	paletteType: PaletteType;
 	setPaletteType: (paletteType: PaletteType) => void;
 };
-const DefaultPaletteScreen = ({
+const PaletteScreen = ({
 	view,
 	setView,
 	paletteType,
@@ -103,4 +98,4 @@ const DefaultPaletteScreen = ({
 	);
 };
 
-export default DefaultPaletteScreen;
+export default PaletteScreen;

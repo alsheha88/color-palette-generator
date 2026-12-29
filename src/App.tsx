@@ -1,13 +1,13 @@
-import DefaultPaletteScreen from "./pages/DefaultPaletteScreen";
+import PaletteScreen from "./screens/PaletteScreen";
 import { useState } from "react";
-import type { PaletteType } from "./pages/types";
+import type { PaletteType } from "./types";
 function App() {
 	const [view, setView] = useState<"preview" | "palette">("palette");
 	const [paletteType, setPaletteType] = useState<PaletteType>("analogous");
 
 	return (
 		<>
-			<DefaultPaletteScreen
+			<PaletteScreen
 				view={view}
 				setView={setView}
 				paletteType={paletteType}

@@ -1,7 +1,10 @@
-import { cn } from "../../lib/cn";
+import { cn } from "@/lib/utils/cn";
 import CopyAll from "../icons/CopyAll";
-import type { CopyPaletteButtonProps } from "./types";
 
+
+export type CopyPaletteButtonProps = {
+	isMenuOpen: boolean;
+};
 const CopyPaletteButton = ({ isMenuOpen }: CopyPaletteButtonProps) => {
 	return (
 		<button

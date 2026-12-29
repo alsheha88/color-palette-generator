@@ -1,5 +1,12 @@
-import { cn } from "../../lib/cn";
-import type { TabButtonProps } from "./types";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils/cn";
+
+export type TabButtonProps = {
+	className?: string;
+	isSelected: boolean;
+	children: ReactNode;
+	setSelected: () => void;
+};
 
 const TabButton = ({
 	className,
