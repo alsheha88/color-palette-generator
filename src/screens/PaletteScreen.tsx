@@ -4,13 +4,12 @@ import data from "../data/data.json";
 import { cn } from "../lib/utils/cn";
 import { paletteTypes } from "../data/PaletteType";
 import PaletteTypeOption from "../components/palette-type/PaletteTypeOption";
-import { useState } from "react";
-import type { Color, PaletteType, View } from "../types";
+import type { PaletteType, View } from "../types";
 import HistoryButton from "../components/header/HistoryButton";
 import CopyPaletteButton from "../components/header/CopyPaletteButton";
 import Swatch from "../components/swatch/Swatch";
 import GenerateButton from "../components/generate/GenerateButton";
-import { getRandomPalette } from "@/lib/palette/generate";
+import { usePalette } from "@/hooks/usePalette";
 
 const viewVariant = {
 	palette: "lg:grid-palette grid-cols-1 flex-1",
@@ -28,14 +27,8 @@ const PaletteScreen = ({
 	paletteType,
 	setPaletteType,
 }: PaletteScreenProps) => {
-	const { firstPalette } = data;
-	const colors: Color[] = firstPalette.colors.map((color) => {
-		return {
-			hex: color,
-			isLocked: false,
-		};
-	});
-	const [palette, setPalette] = useState<Color[]>(colors);
+	const { present, toggleLock, canRedo, canUndo, undo, redo, generate } =
+		usePalette();
 	const description = data.modes.find(
 		(mode) => mode.id === paletteType,
 	)?.description;
@@ -48,14 +41,28 @@ const PaletteScreen = ({
 				</div>
 				<Tabs selected={view} setSelected={setView} />
 				<div className="flex items-center gap-1">
-					<HistoryButton type="undo" hasHistory={true} />
-					<HistoryButton type="redo" hasHistory={false} />
+					<HistoryButton
+						type="undo"
+						hasHistory={canUndo}
+						onClick={() => undo()}
+					/>
+					<HistoryButton
+						type="redo"
+						hasHistory={canRedo}
+						onClick={() => redo()}
+					/>
 					<CopyPaletteButton isMenuOpen={false} />
 				</div>
 			</header>
 			<main className={cn("grid gap-gutter", viewVariant[view])}>
-				{palette.map((color, i) => (
-					<Swatch key={i} color={color.hex} state={"unlocked"} view={view} />
+				{present.palette.map((color, i) => (
+					<Swatch
+						key={i}
+						color={color.hex}
+						isLocked={color.isLocked}
+						view={view}
+						onClick={() => toggleLock(i)}
+					/>
 				))}
 			</main>
 			<div className="flex items-center gap-3">
@@ -81,9 +88,7 @@ const PaletteScreen = ({
 				</p>
 				<GenerateButton
 					onClick={() => {
-						const generatedPalette = getRandomPalette(palette);
-						if (!generatedPalette) return undefined;
-						setPalette(generatedPalette);
+						generate(paletteType);
 					}}
 				/>
 			</div>

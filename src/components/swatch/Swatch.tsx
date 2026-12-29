@@ -6,8 +6,9 @@ import { getInk } from "@/lib/color/colorsHelpers";
 
 export type SwatchProps = {
 	color: string;
-	state: "locked" | "unlocked";
+	isLocked: boolean;
 	view: View;
+	onClick: () => void;
 };
 
 const viewVariant = {
@@ -54,12 +55,12 @@ const viewVariant = {
 	},
 } as const;
 
-const Swatch = ({ color, state, view }: SwatchProps) => {
+const Swatch = ({ color, isLocked, view, onClick }: SwatchProps) => {
 	const ink = getInk(color);
 	return (
 		<div
 			className={cn(
-				"flex gap-2 rounded-12 border-2 border-swatch-edge",
+				"flex gap-2 rounded-12 border-2 border-swatch-edge transition",
 				viewVariant[view].container,
 			)}
 			style={{ backgroundColor: color }}>
@@ -67,10 +68,11 @@ const Swatch = ({ color, state, view }: SwatchProps) => {
 				<LockButton
 					key={index}
 					ink={ink}
-					state={state}
+					isLocked={isLocked}
 					size={item.size}
 					showLabel={item.showLabel}
 					className={item.className}
+					onClick={onClick}
 				/>
 			))}
 			<CopyHex

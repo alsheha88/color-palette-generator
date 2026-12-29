@@ -8,8 +8,9 @@ export type LockButtonProps = {
 	showLabel?: boolean;
 	ink: Ink;
 	size: "pill" | "compact" | "compactSmall";
-	state?: "locked" | "unlocked";
+	isLocked?: boolean;
 	className?: string;
+	onClick: () => void;
 };
 
 const sizeVariant = {
@@ -38,15 +39,17 @@ const LockButton = ({
 	ink,
 	size,
 	showLabel = false,
-	state = "unlocked",
+	isLocked,
 	className,
+	onClick,
 }: LockButtonProps) => {
-	const CurrentIcon = state === "locked" ? LockCloseIcon : LockOpenIcon;
+	const CurrentIcon = isLocked ? LockCloseIcon : LockOpenIcon;
 	const NextIcon = CurrentIcon === LockCloseIcon ? LockOpenIcon : LockCloseIcon;
 	return (
 		<button
 			type="button"
-			aria-pressed={state === "locked"}
+			aria-pressed={isLocked}
+			onClick={onClick}
 			className={cn(
 				"text-(--ink) not-aria-pressed:hover:bg-(--hover) group aria-pressed:text-(--opposite) flex items-center justify-center text-preset-6-bold focus-visible:focus-ring-swatch cursor-pointer transition",
 				sizeVariant[size].button,
@@ -68,7 +71,7 @@ const LockButton = ({
 			</span>
 
 			<span className={cn((!showLabel || size !== "pill") && "sr-only")}>
-				{state === "locked" ? "Locked" : "Lock"}
+				{isLocked ? "Locked" : "Lock"}
 			</span>
 		</button>
 	);

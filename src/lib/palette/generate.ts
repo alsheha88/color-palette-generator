@@ -19,7 +19,6 @@ export const getRandomPalette = (colors: Color[]) => {
 		} else {
 			const h = newHues[index];
 			const hsl = getHSL(index, h);
-			if (!hsl) return undefined;
 			const hex = HSLtoHex(hsl.h, hsl.s, hsl.l);
 			colorsArray.push({
 				hex,

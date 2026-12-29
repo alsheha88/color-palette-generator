@@ -2,15 +2,12 @@ import { getRandomInt } from "../utils/getRandomInt";
 
 export const getHSL = (position: number, h: number) => {
 	const band = colorBands.find((item) => item.position === position);
-	if (!band) return undefined;
+	if (!band) throw new Error(`No color band for position ${position}`);
 	const l = getRandomInt(band.lightness.min, band.lightness.max);
 	const s = getRandomInt(band.saturation.min, band.saturation.max);
 
 	return { h, s, l };
 };
-
-
-
 
 export const colorBands = [
 	{
