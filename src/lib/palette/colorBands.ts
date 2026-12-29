@@ -1,8 +1,16 @@
-export function getRandomInt(min: number, max: number) {
-	min = Math.ceil(min);
-	max = Math.floor(max);
-	return Math.floor(Math.random() * (max - min + 1)) + min;
-}
+import { getRandomInt } from "../utils/getRandomInt";
+
+export const getHSL = (position: number, h: number) => {
+	const band = colorBands.find((item) => item.position === position);
+	if (!band) return undefined;
+	const l = getRandomInt(band.lightness.min, band.lightness.max);
+	const s = getRandomInt(band.saturation.min, band.saturation.max);
+
+	return { h, s, l };
+};
+
+
+
 
 export const colorBands = [
 	{

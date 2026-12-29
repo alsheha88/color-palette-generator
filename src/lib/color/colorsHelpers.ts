@@ -1,5 +1,3 @@
-import { colorBands, getRandomInt } from "./colorBands";
-
 export const hexToRGB = (hex: string) => {
 	let cleanedHex: string = hex.replace("#", "");
 	if (cleanedHex.length === 3) {
@@ -171,42 +169,5 @@ export const HSLtoHex = (h: number, s: number, l: number) => {
 
 	return `#${R}${G}${B}`;
 };
-export type Color = {
-	hex: string;
-	isLocked: boolean;
-};
-export const getHSL = (position: number, h: number) => {
-	const band = colorBands.find((item) => item.position === position);
-	if (!band) return undefined;
-	const l = getRandomInt(band.lightness.min, band.lightness.max);
-	const s = getRandomInt(band.saturation.min, band.saturation.max);
 
-	return { h, s, l };
-};
 
-export const getRandomPalette = (colors: Color[]) => {
-	let colorsArray: Color[] = [];
-	const newHue = getRandomInt(0, 359);
-	const newHues = [
-		newHue,
-		(newHue + 72) % 360,
-		(newHue + 144) % 360,
-		(newHue + 216) % 360,
-		(newHue + 288) % 360,
-	];
-	for (let [index, color] of colors.entries()) {
-		if (color.isLocked) {
-			colorsArray.push(color);
-		} else {
-			const h = newHues[index];
-			const hsl = getHSL(index, h);
-			if (!hsl) return undefined;
-			const hex = HSLtoHex(hsl.h, hsl.s, hsl.l);
-			colorsArray.push({
-				hex,
-				isLocked: false,
-			});
-		}
-	}
-	return colorsArray;
-};
