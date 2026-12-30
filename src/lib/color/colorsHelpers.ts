@@ -169,5 +169,3 @@ export const HSLtoHex = (h: number, s: number, l: number) => {
 
 	return `#${R}${G}${B}`;
 };
-
-

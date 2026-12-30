@@ -1,5 +1,5 @@
 import type { Color } from "@/types";
-import { HSLtoHex } from "../color/colorsHelpers";
+import { hexToHSL, HSLtoHex } from "../color/colorsHelpers";
 import { getRandomInt } from "../utils/getRandomInt";
 import { getHSL } from "./colorBands";
 
@@ -27,4 +27,16 @@ export const getRandomPalette = (colors: Color[]) => {
 		}
 	}
 	return colorsArray;
+};
+
+export const getStartingHue = (color: Color[]) => {
+	const index = color.findIndex((item) => item.isLocked);
+	if (index === -1) {
+		return {
+			hue: getRandomInt(0, 359),
+			position: 0,
+		};
+	}
+	const hue = hexToHSL(color[index].hex).h;
+	return { hue, position: index };
 };
